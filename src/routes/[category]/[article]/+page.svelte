@@ -12,7 +12,7 @@
   const giscusConfig = {
     id: 'giscus-widget',
     host: 'https://giscus.app',
-    repo: 'endaaman/blog-frontend',
+    repo: 'endaaman/endaaman.com',
     repoId: 'R_kgDOJA50wQ',
     category: 'General',
     categoryId: 'DIC_kwDOJA50wc4CkWxV',

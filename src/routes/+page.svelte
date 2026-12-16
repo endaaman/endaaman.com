@@ -2,6 +2,7 @@
   import '../app.css'
   import { page } from '$app/stores'
   import { browser } from '$app/environment'
+  import PublishBar from '$lib/components/publish-bar.svelte'
 
   export let data
 
@@ -132,6 +133,10 @@
   <meta property="og:description" content="endaaman's homepage" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
+
+{#if data.publish}
+  <PublishBar publish={data.publish} />
+{/if}
 
 <h2 class="mt-2 text-md">Category</h2>
 <div class="flex flex-wrap gap-x-2 gap-y-1">

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "endaaman-com",
+  "account_id": "a083e111c515dc2a6896488fd9402977",
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".svelte-kit/cloudflare"
+  },
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "endaaman-com" }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://technoplasm.cloudflareaccess.com",
+    "ACCESS_AUD": "c2afcbbfa6874a0df778e06a8b5cfa3c10a75b591ca7f6f315f08e3347e00d3e",
+    "PUBLISH_URL": "https://blog-publish.endaaman.com"
+  },
+  // secrets（wrangler secret put）: UPLOAD_TOKEN / SESSION_SECRET / ADMIN_EMAIL / PUBLISH_CLIENT_ID / PUBLISH_CLIENT_SECRET
+  // endaaman.com の DNS（proxied の CNAME）は残したまま、Worker が前に立つ
+  "routes": [
+    { "pattern": "endaaman.com/*", "zone_name": "endaaman.com" }
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

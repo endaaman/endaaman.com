@@ -1,18 +1,13 @@
-import adapter from '@sveltejs/adapter-node'
+import adapter from '@sveltejs/adapter-cloudflare'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 
 export default {
   preprocess: [vitePreprocess()],
   extensions: ['.svelte'],
-	kit: {
-    // preload: false,
-    adapter: adapter({
-      out: 'build',
-      precompress: false,
-      envPrefix: ''
-    }),
+  kit: {
+    adapter: adapter(),
     files: {
       assets: 'public',
-    }
+    },
   },
 }
