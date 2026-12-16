@@ -33,6 +33,12 @@ pnpm run deploy        # wrangler login か CLOUDFLARE_API_TOKEN が要る。記
 node uploader/main.js once   # その場で 1 回反映する（ボタンと同じ）
 ```
 
+enda-bot では wrangler にログインしていないので、cf CLI の OAuth トークンを渡す（cf が期限切れなら更新するよう、先に `cf auth whoami`）:
+
+```sh
+cf auth whoami >/dev/null && export CLOUDFLARE_API_TOKEN=$(jq -r .oauth_token ~/.config/cloudflare/config/default.json)
+```
+
 Worker の secret（`wrangler secret put`）: `UPLOAD_TOKEN` / `SESSION_SECRET` / `ADMIN_EMAIL` / `PUBLISH_CLIENT_ID` / `PUBLISH_CLIENT_SECRET`
 （後ろ 2 つは blog-publish の Access サービストークン）。
 
