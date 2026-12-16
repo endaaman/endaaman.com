@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit'
+import { version } from '$app/environment'
 import { getIndex } from '$lib/server/store.js'
 import {
   verifyAccess, hasSession, hasUploadToken, sessionCookie, clearSessionCookie,
@@ -242,9 +243,10 @@ export async function handle({ event, resolve }) {
 
   if (request.method !== 'GET') return resolve(event)
 
-  // index.json の etag を鍵に含める。反映すると鍵が変わるので、古いページは使われなくなる（消す必要が無い）
+  // 鍵にはビルドの版と index.json の etag を含める。deploy でも反映でも鍵が変わるので、古いページ（古い JS を指す HTML）は
+  // 使われなくなる（消す必要が無い）
   const cache = caches.default
-  const key = new Request(`${url.origin}/__page/${etag}${path}${url.search}`)
+  const key = new Request(`${url.origin}/__page/${version}/${etag}${path}${url.search}`)
   const hit = await cache.match(key)
   if (hit) {
     const res = new Response(hit.body, hit)
